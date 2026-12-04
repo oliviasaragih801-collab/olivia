@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Ulang Tahun Pak Pangidoan</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #fff;
+      background:
+        radial-gradient(ellipse at 50% 72%, rgba(21, 76, 145, .35), transparent 45%),
+        linear-gradient(180deg, #030611 0%, #080e25 58%, #101b3a 100%);
+    }
+    .stars, .stars::before, .stars::after {
+      position: absolute; inset: 0; content: "";
+      background-image:
+        radial-gradient(1.5px 1.5px at 8% 18%, #fff 90%, transparent),
+        radial-gradient(1px 1px at 19% 37%, #b9d9ff 90%, transparent),
+        radial-gradient(1.5px 1.5px at 31% 12%, #fff 90%, transparent),
+        radial-gradient(1px 1px at 45% 29%, #fff 90%, transparent),
+        radial-gradient(1.5px 1.5px at 61% 14%, #d9eaff 90%, transparent),
+        radial-gradient(1px 1px at 75% 34%, #fff 90%, transparent),
+        radial-gradient(1.5px 1.5px at 89% 17%, #fff 90%, transparent),
+        radial-gradient(1px 1px at 94% 48%, #b9d9ff 90%, transparent),
+        radial-gradient(1px 1px at 13% 54%, #fff 90%, transparent),
+        radial-gradient(1.5px 1.5px at 37% 48%, #fff 90%, transparent);
+      animation: twinkle 4s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .stars::before { opacity: .45; transform: translate(13px, 19px); animation-delay: 1s; }
+    .stars::after { opacity: .35; transform: translate(-17px, 9px); animation-delay: 2s; }
+    @keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }
+    main {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: clamp(65px, 15vh, 125px) 20px 260px;
+    }
+    .eyebrow {
+      color: #d6d8e7;
+      font: 10px/1.8 Arial, sans-serif;
+      letter-spacing: .48em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0;
+      color: #f4d995;
+      font-size: clamp(27px, 5vw, 48px);
+      letter-spacing: .045em;
+      text-shadow: 0 0 18px rgba(240, 193, 104, .25);
+      font-variant: small-caps;
+    }
+    .name {
+      margin: 12px 0 27px;
+      color: #8fd9ff;
+      font: bold clamp(12px, 2.2vw, 18px) Arial, sans-serif;
+      letter-spacing: .09em;
+      text-shadow: 0 0 14px rgba(72, 184, 255, .5);
+    }
+    button {
+      position: relative;
+      z-index: 5;
+      border: 0;
+      border-radius: 40px;
+      padding: 15px 34px;
+      color: #6d4b16;
+      background: linear-gradient(135deg, #fff0b9, #f6c96e);
+      box-shadow: 0 0 24px rgba(255, 203, 105, .42);
+      font: bold 12px Arial, sans-serif;
+      letter-spacing: .22em;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    button:hover { transform: translateY(-3px); box-shadow: 0 0 32px rgba(255, 203, 105, .7); }
+    .mountains {
+      position: absolute;
+      z-index: 1;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: min(43vh, 360px);
+      min-height: 220px;
+      pointer-events: none;
+    }
+    .glow {
+      position: absolute;
+      bottom: 8%;
+      left: 50%;
+      width: 115px;
+      height: 24px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: #20c9ff;
+      filter: blur(15px);
+      opacity: .8;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(0, 3, 12, .78);
+      backdrop-filter: blur(6px);
+    }
+    .modal.show { display: flex; }
+    .message {
+      width: min(100%, 460px);
+      padding: 32px 25px;
+      border: 1px solid rgba(244, 217, 149, .55);
+      border-radius: 18px;
+      text-align: center;
+      background: linear-gradient(145deg, #111b39, #080d20);
+      box-shadow: 0 0 45px rgba(57, 155, 255, .2);
+    }
+    .message h2 { color: #f4d995; margin: 0 0 18px; font-size: 25px; }
+    .message p { color: #e4e8f4; font: 15px/1.9 Arial, sans-serif; }
+    .message button { margin-top: 12px; padding: 12px 25px; }
+    @media (max-height: 600px) {
+      main { padding-top: 45px; padding-bottom: 190px; }
+      .mountains { height: 38vh; min-height: 170px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <main>
+    <div class="eyebrow">Sebuah persembahan untuk</div>
+    <h1>Selamat Ulang Tahun</h1>
+    <div class="name">PAK PANGIDOAN ADVENTUS AMBARITA</div>
+    <button onclick="openMessage()">BUKA UCAPAN</button>
+  </main>
+
+  <div class="mountains">
+    <div class="glow"></div>
+    <svg viewBox="0 0 1440 430" preserveAspectRatio="none" width="100%" height="100%" aria-hidden="true">
+      <path d="M0 250 L130 180 L235 260 L360 105 L490 245 L620 130 L760 270 L900 95 L1040 250 L1160 150 L1300 270 L1440 190 L1440 430 L0 430Z" fill="#142c5c"/>
+      <path d="M0 300 L150 220 L260 310 L390 170 L520 300 L650 210 L790 330 L930 175 L1080 310 L1200 220 L1340 320 L1440 260 L1440 430 L0 430Z" fill="#1b407d"/>
+      <path d="M0 350 L180 270 L310 360 L450 245 L590 355 L730 275 L870 370 L1010 245 L1160 360 L1300 280 L1440 350 L1440 430 L0 430Z" fill="#244f91"/>
+      <path d="M330 171 L390 170 L360 128Z M870 176 L930 175 L900 132Z M1168 220 L1200 220 L1184 193Z" fill="#8ddcff"/>
+      <path d="M0 390 Q260 330 470 390 T900 385 T1440 380 L1440 430 L0 430Z" fill="#10264d"/>
+      <g fill="#0b1a38" opacity=".85">
+        <path d="M145 390 l8 -24 8 24z M151 376 v22 M180 397 l7 -22 7 22z M186 380 v20"/>
+        <path d="M1110 390 l8 -24 8 24z M1116 376 v22 M1150 398 l7 -22 7 22z M1156 380 v20"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="modal" id="wishModal" onclick="closeOutside(event)">
+    <section class="message">
+      <h2>Selamat Ulang Tahun!</h2>
+      <p>
+        Semoga panjang umur dan sehat selalu.<br>
+        Semoga setiap langkah dipenuhi keberhasilan,<br>
+        kebahagiaan, dan berkat yang melimpah.<br><br>
+        Semoga semua harapan menjadi kenyataan.
+      </p>
+      <button onclick="closeMessage()">TERIMA KASIH</button>
+    </section>
+  </div>
+
+  <script>
+    function openMessage() {
+      document.getElementById("wishModal").classList.add("show");
+    }
+    function closeMessage() {
+      document.getElementById("wishModal").classList.remove("show");
+    }
+    function closeOutside(event) {
+      if (event.target.id === "wishModal") closeMessage();
+    }
+  </script>
+</body>
+</html>
